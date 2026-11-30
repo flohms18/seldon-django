@@ -11,7 +11,7 @@ class Tag(models.Model):
 
 class Project(models.Model):
     title = models.CharField(max_length=300)
-    tag = models.ManyToManyField(Tag,related_name='posts',blank=True)
+    tag = models.ManyToManyField(Tag,related_name='tags',blank=True)
     github_link = models.CharField(blank=True)
 
     def __str__(self):
