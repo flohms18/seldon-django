@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@plugin "./daisyui.mjs" {
-  themes: light --default, dark --prefersdark;
-}
 
 /**
   * A catch-all path to Django template files, JavaScript, and Python files
