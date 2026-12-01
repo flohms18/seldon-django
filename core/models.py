@@ -8,7 +8,6 @@ class Tag(models.Model):
     def __str__(self):
         return self.name
 
-
 class Project(models.Model):
     title = models.CharField(max_length=300)
     tag = models.ManyToManyField(Tag,related_name='tags',blank=True)
