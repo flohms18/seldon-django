@@ -156,7 +156,7 @@
 
         <div class="border-t border-white/10">
             <div class="mx-auto max-w-6xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40">
-                <p>&copy; {% now "Y" %} Seldon. All rights reserved.</p>
+                <p>&copy; {% now "Y" %} Seldon</p>
                 <a href="#" class="transition-colors hover:text-paper">Back to top ↑</a>
             </div>
         </div>
@@ -169,7 +169,7 @@
             btn.addEventListener('click', () => {
                 const open = btn.getAttribute('aria-expanded') === 'true';
                 btn.setAttribute('aria-expanded', String(!open));
-                btn.setAttribute('aria-label', open ? 'Ouvrir le menu' : 'Fermer le menu');
+                btn.setAttribute('aria-label', open ? 'Open the menu' : 'Close the menu');
                 menu.hidden = open;
             });
         })();

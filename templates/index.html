@@ -72,4 +72,29 @@
       {% endfor %}
     </ul>
   </section>
+
+  <!-- Substack -->
+  <section id="substack" class="scroll-mt-20 py-22" aria-labelledby="substack-title">
+    <h2 class="pb-5 font-mono text-[15px] font-medium text-muted">/substack</h2>
+
+    <div class="flex flex-wrap items-center justify-between gap-12 border-t border-line pt-12">
+      <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
+        <h3 id="substack-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">How it's built, written down.</h3>
+        <p class="text-[19px] leading-relaxed text-muted">
+          Every project gets a write-up on Substack: what I tried, what broke, and what I learned along the way.
+          Subscribe to get new builds and breakdowns straight in your inbox.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1 text-[15px]">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full bg-substack px-6 py-3 font-medium text-night transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-substack">Subscribe ↗</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Read the latest posts ↗</a>
+        </div>
+      </div>
+
+      <div class="flex flex-[0_1_380px] justify-center">
+        <svg class="h-auto w-full max-w-32 text-substack" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Substack logo">
+          <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
 {% endblock %}
