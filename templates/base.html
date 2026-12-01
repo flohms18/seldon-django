@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     {% tailwind_css %}
 </head>
 <body class="min-h-screen flex flex-col bg-paper text-night font-sans antialiased">
@@ -113,10 +113,10 @@
             </div>
 
             <!-- Navigation -->
-            <nav aria-label="Navigation du pied de page">
+            <nav aria-label="Footer navigation">
                 <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Navigation</h2>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{% url 'index' %}" class="transition-colors hover:text-paper">Accueil</a></li>
+                    <li><a href="{% url 'index' %}" class="transition-colors hover:text-paper">Home</a></li>
                     <li><a href="{% url 'about' %}" class="transition-colors hover:text-paper">About</a></li>
                     <li><a href="{% url 'contact' %}" class="transition-colors hover:text-paper">Contact</a></li>
                 </ul>
@@ -124,7 +124,7 @@
 
             <!-- Social -->
             <div>
-                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Suivre</h2>
+                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Follow</h2>
                 <ul class="space-y-2 text-sm">
                     <li>
                         <a href="#" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 transition-colors hover:text-paper">
@@ -156,8 +156,8 @@
 
         <div class="border-t border-white/10">
             <div class="mx-auto max-w-6xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40">
-                <p>&copy; {% now "Y" %} Seldon. Tous droits réservés.</p>
-                <a href="#" class="transition-colors hover:text-paper">Retour en haut ↑</a>
+                <p>&copy; {% now "Y" %} Seldon. All rights reserved.</p>
+                <a href="#" class="transition-colors hover:text-paper">Back to top ↑</a>
             </div>
         </div>
     </footer>
