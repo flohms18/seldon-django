@@ -8,3 +8,18 @@
   * the scope of this path.
   */
 @source "../../../**/*.{html,py,js}";
+
+/* Seldon brand tokens */
+@theme {
+  --color-night: #12142A;
+  --color-night-soft: #1D2040;
+  --color-paper: #F6F6F3;
+  --color-accent: #4F46E5;
+  --color-accent-light: #818CF8;
+  --color-substack : #F7722E;
+  --color-github : #FAFBFC;
+  --color-linkedin : #0077B5;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
