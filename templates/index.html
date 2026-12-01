@@ -72,32 +72,32 @@
       {% endfor %}
     </ul>
     {% if page_obj.has_other_pages %}
-  <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="Projects pagination">
-    {% if page_obj.has_previous %}
-      <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-link hover:text-white">← Prev</a>
-    {% else %}
-      <span class="text-muted/40">← Prev</span>
-    {% endif %}
+      <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="Projects pagination">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-muted transition-colors hover:text-paper">← prev</a>
+        {% else %}
+          <span class="text-muted/40">← prev</span>
+        {% endif %}
 
-    <ul class="flex gap-2">
-      {% for num in page_obj.paginator.page_range %}
-        <li>
-          {% if num == page_obj.number %}
-            <span aria-current="page" class="flex size-8 items-center justify-center rounded-full bg-paper text-night">{{ num }}</span>
-          {% else %}
-            <a href="?page={{ num }}#projects" class="flex size-8 items-center justify-center rounded-full border border-line text-link hover:text-white">{{ num }}</a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+        <ul class="flex gap-5">
+          {% for num in page_obj.paginator.page_range %}
+            <li>
+              {% if num == page_obj.number %}
+                <span aria-current="page" class="border-b-2 border-ai pb-1 text-paper">{{ num|stringformat:"02d" }}</span>
+              {% else %}
+                <a href="?page={{ num }}#projects" class="border-b-2 border-transparent pb-1 text-muted transition-colors hover:border-line hover:text-paper">{{ num|stringformat:"02d" }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
 
-    {% if page_obj.has_next %}
-      <a href="?page={{ page_obj.next_page_number }}#projects" class="text-link hover:text-white">Next →</a>
-    {% else %}
-      <span class="text-muted/40">Next →</span>
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}#projects" class="text-muted transition-colors hover:text-paper">next →</a>
+        {% else %}
+          <span class="text-muted/40">next →</span>
+        {% endif %}
+      </nav>
     {% endif %}
-  </nav>
-{% endif %}
   </section>
 
   <!-- Substack -->
