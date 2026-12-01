@@ -19,6 +19,13 @@
   --color-substack : #F7722E;
   --color-github : #FAFBFC;
   --color-linkedin : #0077B5;
+  --color-line: #2A2E52;
+  --color-muted: #A9ACC2;
+  --color-dim: #6E7194;
+  --color-link: #C7CAE0;
+  --color-ai: #818CF8;
+  --color-cloud: #2DD4BF;
+  --color-data: #FBBF24;
 
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;

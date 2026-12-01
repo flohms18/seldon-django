@@ -1,6 +1,75 @@
 {% extends 'base.html' %}
 
+{% block body_class %}bg-night text-paper{% endblock %}
+
 {% block content %}
-  <h1>My Page Content</h1>
-  <p>This is the content of my page.</p>
+  <!-- Intro -->
+  <section class="flex flex-wrap items-center justify-between gap-12 pt-12 pb-22 sm:pt-20">
+    <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
+      <p class="font-mono text-[13px] text-ai">Hi, I'm Flo —</p>
+      <h1 class="text-5xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">AI &amp; cloud builds, shipped in public.</h1>
+      <p class="text-[19px] leading-relaxed text-muted">
+        I'm a Data &amp; AI project manager who learns by building. From RAG search to AI agents,
+        every project here comes with a live demo, its code, and a write-up on how it works.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1 text-[15px]">
+        <a href="#projects" class="rounded-full bg-paper px-6 py-3 font-medium text-night transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Browse projects ↓</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Read on Substack ↗</a>
+      </div>
+    </div>
+
+    <div class="flex flex-[0_1_380px] justify-center">
+      <svg class="h-auto w-full max-w-90" viewBox="0 0 80 80" role="img" aria-label="Seldon constellation mark">
+        <circle cx="40" cy="40" r="39" fill="none" stroke="#2A2E52" stroke-width="0.3"/>
+        <circle cx="40" cy="40" r="28" fill="none" stroke="#2A2E52" stroke-width="0.3" stroke-dasharray="1 2"/>
+        <polyline points="60,14 34,11 18,24 30,39 50,42 62,56 46,69 20,66" fill="none" stroke="#F6F6F3" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="34" cy="11" r="2" fill="#F6F6F3"/>
+        <circle cx="18" cy="24" r="2" fill="#F6F6F3"/>
+        <circle cx="30" cy="39" r="2" fill="#F6F6F3"/>
+        <circle cx="50" cy="42" r="2" fill="#F6F6F3"/>
+        <circle cx="62" cy="56" r="2" fill="#F6F6F3"/>
+        <circle cx="46" cy="69" r="2" fill="#F6F6F3"/>
+        <circle cx="20" cy="66" r="2" fill="#F6F6F3"/>
+        <circle cx="60" cy="14" r="7" fill="#818CF8" opacity="0.18"/>
+        <circle cx="60" cy="14" r="3.2" fill="#818CF8"/>
+        <circle cx="9" cy="48" r="1.2" fill="#2DD4BF"/>
+        <circle cx="72" cy="34" r="1.2" fill="#FBBF24"/>
+        <circle cx="66" cy="74" r="0.9" fill="#A9ACC2"/>
+        <circle cx="14" cy="8" r="0.9" fill="#A9ACC2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="scroll-mt-20" aria-labelledby="projects-title">
+    <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5">
+      <h2 id="projects-title" class="font-mono text-[15px] font-medium text-muted">/projects</h2>
+      <ul class="flex gap-5 text-[13px] text-muted" aria-label="Categories">
+        {% for category in categories %}
+          <li class="flex items-center gap-2"><span aria-hidden="true" class="size-2.5 rounded-full {{ category.dot }}"></span>{{ category.name }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <ul class="border-t border-line">
+      {% for project in projects %}
+        <li class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line px-2 py-5.5">
+          <div class="flex flex-[0_0_220px] items-center gap-3.5">
+            <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {{ project.dot }}"></span>
+            <h3 class="text-lg font-medium">{{ project.title }}</h3>
+          </div>
+          <p class="min-w-0 flex-[1_1_320px] text-[15px] text-muted">{{ project.tagline }}</p>
+          <div class="flex flex-[0_0_220px] flex-wrap gap-1.5">
+            {% for tag in project.tags %}
+              <span class="rounded-md border px-2 py-0.75 font-mono text-xs {{ project.chip }}">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <div class="flex flex-none gap-4.5 text-sm">
+            <a href="{{ project.demo_url }}" class="text-link transition-colors hover:text-white">Demo ↗</a>
+            <a href="{{ project.github_url }}" class="text-link transition-colors hover:text-white">GitHub ↗</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
 {% endblock %}
