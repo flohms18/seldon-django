@@ -18,6 +18,5 @@ class Project(models.Model):
     demo_link = models.CharField(blank=True)
     
 
-
     def __str__(self):
         return self.title
