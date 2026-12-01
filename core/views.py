@@ -1,4 +1,6 @@
 from django.shortcuts import render
+from django.core.paginator import Paginator
+
 
 # Full class strings so Tailwind picks them up when scanning this file.
 CATEGORY_STYLES = {
@@ -24,9 +26,11 @@ def index(request):
     projects = [
         {'demo_url': '#', 'github_url': '#', 'article_url': '#', **p, **CATEGORY_STYLES[p['category']]}
         for p in PROJECTS
-    ]
+    ],
+    paginator = Paginator(projects,5)
+    page_obj = paginator.get_page(request.GET.get('page'))
     return render(request, 'index.html', {
-        'projects': projects,
+        'page_obj' : page_obj,
         'categories': [{'name': name, **style} for name, style in CATEGORY_STYLES.items()],
     })
 

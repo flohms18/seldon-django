@@ -52,7 +52,7 @@
     </div>
 
     <ul class="border-t border-line">
-      {% for project in projects %}
+      {% for project in page_obj %}
         <li class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line px-2 py-5.5">
           <div class="flex flex-[0_0_220px] items-center gap-3.5">
             <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {{ project.dot }}"></span>
@@ -71,6 +71,33 @@
         </li>
       {% endfor %}
     </ul>
+    {% if page_obj.has_other_pages %}
+  <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="Projects pagination">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-link hover:text-white">← Prev</a>
+    {% else %}
+      <span class="text-muted/40">← Prev</span>
+    {% endif %}
+
+    <ul class="flex gap-2">
+      {% for num in page_obj.paginator.page_range %}
+        <li>
+          {% if num == page_obj.number %}
+            <span aria-current="page" class="flex size-8 items-center justify-center rounded-full bg-paper text-night">{{ num }}</span>
+          {% else %}
+            <a href="?page={{ num }}#projects" class="flex size-8 items-center justify-center rounded-full border border-line text-link hover:text-white">{{ num }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}#projects" class="text-link hover:text-white">Next →</a>
+    {% else %}
+      <span class="text-muted/40">Next →</span>
+    {% endif %}
+  </nav>
+{% endif %}
   </section>
 
   <!-- Substack -->
