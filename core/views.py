@@ -1,10 +1,8 @@
-from django.shortcuts import render
-from django.core.paginator import Paginator
-from django.contrib import messages
-from django.core.mail import send_mail
-from django.shortcuts import redirect, render
+from django.shortcuts import render, redirect
 from django.conf import settings
+from django.core.paginator import Paginator
 from .forms import ContactForm
+from django.core.mail import EmailMessage
 
 
 # Full class strings so Tailwind picks them up when scanning this file.
@@ -45,4 +43,33 @@ def about(request):
 
 
 def contact(request):
-    return render(request, 'contact.html')
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            data = form.cleaned_data
+            body = (
+                "Submitted through the contact form.\n"
+                f"First name: {data['first_name']}\n"
+                f"Last name: {data['last_name']}\n"
+                f"Contact email (unverified): {data['email']}\n\n"
+                f"Message:\n{data['message']}"
+            )
+            EmailMessage(
+                subject=f"Contact form: {data['first_name']} {data['last_name']}",
+                body=body,
+                from_email=settings.DEFAULT_FROM_EMAIL,  # your address
+                to=[settings.DEFAULT_FROM_EMAIL],             # where you receive it
+                reply_to=[data['email']],                # "Reply" goes to the visitor
+            ).send()
+            return redirect('thanks')                    # Post/Redirect/Get
+    else:
+        form = ContactForm()                             # fixes the GET crash
+
+    return render(request, 'contact.html', {
+        'form': form,
+        'contact_email': settings.DEFAULT_FROM_EMAIL,
+    })
+
+
+def thanks(request):
+    return render(request, 'thanks.html')
