@@ -1,5 +1,10 @@
 from django.shortcuts import render
 from django.core.paginator import Paginator
+from django.contrib import messages
+from django.core.mail import send_mail
+from django.shortcuts import redirect, render
+from django.conf import settings
+from .forms import ContactForm
 
 
 # Full class strings so Tailwind picks them up when scanning this file.
