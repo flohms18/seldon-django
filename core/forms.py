@@ -1,7 +1,6 @@
 from django import forms
 
 
-# Full class strings so Tailwind picks them up when scanning this file.
 FIELD = (
     'w-full rounded-[10px] border border-line bg-night px-3.5 text-base text-paper '
     'placeholder:text-muted/60 focus:outline-none focus:border-accent-light '
