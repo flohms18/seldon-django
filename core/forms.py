@@ -24,6 +24,7 @@ class ContactForm(forms.Form):
     )
     message = forms.CharField(
         max_length=5000,
+        help_text='Les informations saisies sont utilisées uniquement par moi pour répondre à votre demande.',
         widget=forms.Textarea(attrs={
             'rows': 6,
             'class': f'{FIELD} block resize-y py-3',
