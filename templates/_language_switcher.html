@@ -1,0 +1,12 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% get_available_languages as languages %}
+<form action="{% url 'set_language' %}" method="post" class="flex items-center gap-1 font-mono text-xs uppercase tracking-[0.2em]">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    {% for code, name in languages %}
+        <button type="submit" name="language" value="{{ code }}" lang="{{ code }}" aria-label="{{ name }}"
+                {% if code == LANGUAGE_CODE %}aria-current="true"{% endif %}
+                class="cursor-pointer rounded px-1.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-accent-light {% if code == LANGUAGE_CODE %}text-paper{% else %}text-paper/50 hover:text-paper{% endif %}">{{ code }}</button>
+    {% endfor %}
+</form>

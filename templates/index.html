@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
 {% block body_class %}bg-night text-paper{% endblock %}
 
@@ -7,19 +8,26 @@
   <section class="flex flex-wrap items-center justify-between gap-12 pt-12 pb-22 sm:pt-20">
     <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
       
-      <h1 class="text-5xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">I build AI solutions that answer business needs and that teams actually adopt</h1>
-      <p class="font-mono text-[13px] text-ai">Hi, I'm Florent</p>
+      <h1 class="text-5xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">{% translate "I build AI solutions that answer business needs and that teams actually adopt" %}</h1>
+      <p class="font-mono text-[13px] text-ai">{% translate "Hi, I'm Florent" %}</p>
       <p class="text-[19px] leading-relaxed text-muted">
-      I turn AI ideas into working products: RAG search, AI agents, and the cloud infrastructure to run them. Try the live demos below, then let's talk about yours.
+        {% blocktranslate trimmed %}
+          I turn AI ideas into working products: RAG search, AI agents, and the cloud infrastructure to run them. Try the live demos below, then let's talk about yours.
+        {% endblocktranslate %}
+      </p>
+      <p class="text-[19px] leading-relaxed text-muted">
+        {% blocktranslate trimmed %}
+          I'm also an AI trainer: I run workshops that help teams use AI tools with confidence in their day-to-day work.
+        {% endblocktranslate %}
       </p>
       <div class="flex flex-wrap gap-3 pt-1 text-[15px]">
-        <a href="#projects" class="rounded-full bg-paper px-6 py-3 font-medium text-night transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Browse projects ↓</a>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Read on Substack ↗</a>
+        <a href="#projects" class="rounded-full bg-paper px-6 py-3 font-medium text-night transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">{% translate "Browse projects ↓" %}</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">{% translate "Read on Substack ↗" %}</a>
       </div>
     </div>
 
     <div class="flex flex-[0_1_380px] justify-center">
-      <svg class="h-auto w-full max-w-90" viewBox="0 0 80 80" role="img" aria-label="Seldon constellation mark">
+      <svg class="h-auto w-full max-w-90" viewBox="0 0 80 80" role="img" aria-label="{% translate 'Seldon constellation mark' %}">
         <circle cx="40" cy="40" r="39" fill="none" stroke="#2A2E52" stroke-width="0.3"/>
         <circle cx="40" cy="40" r="28" fill="none" stroke="#2A2E52" stroke-width="0.3" stroke-dasharray="1 2"/>
         <polyline points="60,14 34,11 18,24 30,39 50,42 62,56 46,69 20,66" fill="none" stroke="#F6F6F3" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -44,7 +52,7 @@
   <section id="projects" class="scroll-mt-20" aria-labelledby="projects-title">
     <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5">
       <h2 id="projects-title" class="font-mono text-[15px] font-medium text-muted">/projects</h2>
-      <ul class="flex gap-5 text-[13px] text-muted" aria-label="Categories">
+      <ul class="flex gap-5 text-[13px] text-muted" aria-label="{% translate 'Categories' %}">
         {% for category in categories %}
           <li class="flex items-center gap-2"><span aria-hidden="true" class="size-2.5 rounded-full {{ category.dot }}"></span>{{ category.name }}</li>
         {% endfor %}
@@ -65,18 +73,18 @@
             {% endfor %}
           </div>
           <div class="flex flex-none gap-4.5 text-sm">
-            <a href="{{ project.demo_url }}" class="text-link transition-colors hover:text-white">Demo ↗</a>
+            <a href="{{ project.demo_url }}" class="text-link transition-colors hover:text-white">{% translate "Demo ↗" %}</a>
             <a href="{{ project.github_url }}" class="text-link transition-colors hover:text-white">GitHub ↗</a>
           </div>
         </li>
       {% endfor %}
     </ul>
     {% if page_obj.has_other_pages %}
-      <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="Projects pagination">
+      <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="{% translate 'Projects pagination' %}">
         {% if page_obj.has_previous %}
-          <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-muted transition-colors hover:text-paper">← prev</a>
+          <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-muted transition-colors hover:text-paper">{% translate "← prev" %}</a>
         {% else %}
-          <span class="text-muted/40">← prev</span>
+          <span class="text-muted/40">{% translate "← prev" %}</span>
         {% endif %}
 
         <ul class="flex gap-5">
@@ -92,9 +100,9 @@
         </ul>
 
         {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}#projects" class="text-muted transition-colors hover:text-paper">next →</a>
+          <a href="?page={{ page_obj.next_page_number }}#projects" class="text-muted transition-colors hover:text-paper">{% translate "next →" %}</a>
         {% else %}
-          <span class="text-muted/40">next →</span>
+          <span class="text-muted/40">{% translate "next →" %}</span>
         {% endif %}
       </nav>
     {% endif %}
@@ -106,19 +114,18 @@
 
     <div class="flex flex-wrap items-center justify-between gap-12 border-t border-line pt-12">
       <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
-        <h3 id="substack-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">Notes from the build
-</h3>
+        <h3 id="substack-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">{% translate "Notes from the build" %}</h3>
         <p class="text-[19px] leading-relaxed text-muted">
-          What's new in AI, and what it means in practice. Deep dives on Substack.
+          {% translate "What's new in AI, and what it means in practice. Deep dives on Substack." %}
         </p>
         <div class="flex flex-wrap gap-3 pt-1 text-[15px]">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full bg-substack px-6 py-3 font-medium text-night transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-substack">Subscribe ↗</a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Read the latest posts ↗</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full bg-substack px-6 py-3 font-medium text-night transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-substack">{% translate "Subscribe ↗" %}</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">{% translate "Read the latest posts ↗" %}</a>
         </div>
       </div>
 
       <div class="flex flex-[0_1_380px] justify-center">
-        <svg class="h-auto w-full max-w-32 text-substack" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Substack logo">
+        <svg class="h-auto w-full max-w-32 text-substack" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="{% translate 'Substack logo' %}">
           <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/>
         </svg>
       </div>
@@ -131,14 +138,19 @@
 
     <div class="flex flex-wrap items-center justify-between gap-12 border-t border-line pt-12">
       <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
-        <h3 id="about-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">A developer who speaks business.</h3>
+        <h3 id="about-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">{% translate "A developer who speaks business." %}</h3>
         <p class="text-[19px] leading-relaxed text-muted">
-          I'm a French AI &amp; cloud developer based near Paris. For over three years, I've worked alongside business teams
-          in large organisations on data governance and AI deployment. <br><br>I bring that experience to companies
-          that want AI to deliver real value.
+          {% blocktranslate trimmed %}
+            I'm a French AI &amp; cloud developer based near Paris. For over three years, I've worked alongside business teams
+            in large organisations on data governance and AI deployment.
+          {% endblocktranslate %}
+          <br><br>
+          {% blocktranslate trimmed %}
+            I bring that experience to companies that want AI to deliver real value.
+          {% endblocktranslate %}
         </p>
         <div class="flex flex-wrap gap-3 pt-1 text-[15px]">
-          <a href="{% url 'about' %}" class="rounded-full bg-paper px-6 py-3 font-medium text-night transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Read more →</a>
+          <a href="{% url 'about' %}" class="rounded-full bg-paper px-6 py-3 font-medium text-night transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">{% translate "Read more →" %}</a>
         </div>
       </div>
     </div>
@@ -150,17 +162,19 @@
 
     <div class="flex flex-wrap items-center justify-center gap-12 border-t border-line pt-12">
       <div class="flex max-w-170 flex-[1_1_520px] flex-col items-center gap-7 text-center">
-        <h3 id="contact-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">Building something with AI? Let's talk.</h3>
+        <h3 id="contact-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">{% translate "Building something with AI? Let's talk." %}</h3>
         <p class="text-[19px] leading-relaxed text-muted">
-          Whether it's a project idea, a role, or just a question about one of my builds, I'm always happy to chat.
-          The quickest way to reach me is on LinkedIn.
+          {% blocktranslate trimmed %}
+            Whether it's a project idea, a role, or just a question about one of my builds, I'm always happy to chat.
+            The quickest way to reach me is on LinkedIn.
+          {% endblocktranslate %}
         </p>
         <div class="flex flex-wrap justify-center gap-3 pt-1 text-[15px]">
           <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">
             <svg class="size-4 text-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
-            Connect on LinkedIn ↗
+            {% translate "Connect on LinkedIn ↗" %}
           </a>
         </div>
       </div>

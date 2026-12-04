@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.templatetags.static import static
 from django.urls import path, include
@@ -21,6 +22,11 @@ from django.views.generic import RedirectView
 
 urlpatterns = [
     path('favicon.ico', RedirectView.as_view(url=static('img/favicon.svg'), permanent=False)),
-    path('admin/', admin.site.urls),
-    path('', include('core.urls'))
+    path('s-admin/', admin.site.urls),
+    path('i18n/', include('django.conf.urls.i18n')),
 ]
+
+urlpatterns += i18n_patterns(
+    path('', include('core.urls')),
+    prefix_default_language=True,
+)
