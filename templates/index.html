@@ -8,11 +8,11 @@
   <section class="flex flex-wrap items-center justify-between gap-12 pt-12 pb-22 sm:pt-20">
     <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
       
-      <h1 class="text-5xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">{% translate "I build AI solutions that answer business needs and that teams actually adopt" %}</h1>
+      <h1 class="text-5xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl">{% translate "I build AI solutions that answer business needs" %}</h1>
       <p class="font-mono text-[13px] text-ai">{% translate "Hi, I'm Florent" %}</p>
       <p class="text-[19px] leading-relaxed text-muted">
         {% blocktranslate trimmed %}
-          I turn AI ideas into working products: RAG search, AI agents, and the cloud infrastructure to run them. Try the live demos below, then let's talk about yours.
+          I turn AI ideas into working products: RAG search, AI agents, and the cloud infrastructure to run them.
         {% endblocktranslate %}
       </p>
       <p class="text-[19px] leading-relaxed text-muted">
@@ -52,7 +52,7 @@
   <section id="projects" class="scroll-mt-20" aria-labelledby="projects-title">
     <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5">
       <h2 id="projects-title" class="font-mono text-[15px] font-medium text-muted">/projects</h2>
-      <ul class="flex gap-5 text-[13px] text-muted" aria-label="{% translate 'Categories' %}">
+      <ul class="flex gap-5 text-[13px] text-muted" aria-label="Categories">
         {% for category in categories %}
           <li class="flex items-center gap-2"><span aria-hidden="true" class="size-2.5 rounded-full {{ category.dot }}"></span>{{ category.name }}</li>
         {% endfor %}
@@ -73,18 +73,18 @@
             {% endfor %}
           </div>
           <div class="flex flex-none gap-4.5 text-sm">
-            <a href="{{ project.demo_url }}" class="text-link transition-colors hover:text-white">{% translate "Demo ↗" %}</a>
+            <a href="{{ project.demo_url }}" class="text-link transition-colors hover:text-white">Demo ↗</a>
             <a href="{{ project.github_url }}" class="text-link transition-colors hover:text-white">GitHub ↗</a>
           </div>
         </li>
       {% endfor %}
     </ul>
     {% if page_obj.has_other_pages %}
-      <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="{% translate 'Projects pagination' %}">
+      <nav class="flex items-center justify-between pt-6 font-mono text-[13px]" aria-label="Projects pagination">
         {% if page_obj.has_previous %}
-          <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-muted transition-colors hover:text-paper">{% translate "← prev" %}</a>
+          <a href="?page={{ page_obj.previous_page_number }}#projects" class="text-muted transition-colors hover:text-paper">← prev</a>
         {% else %}
-          <span class="text-muted/40">{% translate "← prev" %}</span>
+          <span class="text-muted/40">← prev</span>
         {% endif %}
 
         <ul class="flex gap-5">
@@ -100,9 +100,9 @@
         </ul>
 
         {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}#projects" class="text-muted transition-colors hover:text-paper">{% translate "next →" %}</a>
+          <a href="?page={{ page_obj.next_page_number }}#projects" class="text-muted transition-colors hover:text-paper">next →</a>
         {% else %}
-          <span class="text-muted/40">{% translate "next →" %}</span>
+          <span class="text-muted/40">next →</span>
         {% endif %}
       </nav>
     {% endif %}
@@ -165,8 +165,7 @@
         <h3 id="contact-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">{% translate "Building something with AI? Let's talk." %}</h3>
         <p class="text-[19px] leading-relaxed text-muted">
           {% blocktranslate trimmed %}
-            Whether it's a project idea, a role, or just a question about one of my builds, I'm always happy to chat.
-            The quickest way to reach me is on LinkedIn.
+            A project idea, or just a question about one of my builds? I'm always happy to chat.
           {% endblocktranslate %}
         </p>
         <div class="flex flex-wrap justify-center gap-3 pt-1 text-[15px]">
