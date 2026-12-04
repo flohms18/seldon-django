@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.conf import settings
 from django.core.paginator import Paginator
 from .forms import ContactForm
+from .models import Project
 from django.core.mail import EmailMessage
 
 
@@ -12,29 +13,17 @@ CATEGORY_STYLES = {
     'Data': {'dot': 'bg-data', 'chip': 'text-data border-data/35'},
 }
 
-PROJECTS = [
-    {'title': 'RAG Film Search', 'tagline': 'Find a film by describing it, not by its title.', 'category': 'AI', 'tags': ['RAG', 'FastAPI', 'TMDB']},
-    {'title': 'Alinéa', 'tagline': 'HR assistant grounded in the Syntec collective agreement.', 'category': 'AI', 'tags': ['RAG', 'LLM']},
-    {'title': 'OpenClaw', 'tagline': 'Turns my Outlook newsletters into digests.', 'category': 'AI', 'tags': ['Agents', 'MCP', 'Graph API']},
-    {'title': 'Référent IA', 'tagline': 'Low-code AI onboarding agent.', 'category': 'AI', 'tags': ['Agents', 'n8n']},
-    {'title': 'Albus', 'tagline': 'My personal AI assistant.', 'category': 'AI', 'tags': ['LLM', 'Assistant']},
-    {'title': '[Cloud project]', 'tagline': '[One-line description]', 'category': 'Cloud', 'tags': ['[Tag]', '[Tag]']},
-    {'title': "Vélib' Rebalancing", 'tagline': "Rebalancing Vélib' stations from open data.", 'category': 'Data', 'tags': ['DuckDB', 'Open data']},
-    {'title': 'Crypto Pipeline', 'tagline': 'Hourly top-100 crypto ETL.', 'category': 'Data', 'tags': ['Airflow', 'dbt', 'PostgreSQL']},
-    {'title': 'Pandry', 'tagline': 'Clean messy CSV files in a few clicks.', 'category': 'Data', 'tags': ['Streamlit', 'Pandas']},
-]
-
-
 def index(request):
-    projects = [
-        {'demo_url': '#', 'github_url': '#', 'article_url': '#', **p, **CATEGORY_STYLES[p['category']]}
-        for p in PROJECTS
-    ]
-    paginator = Paginator(projects, 5)
-    page_obj = paginator.get_page(request.GET.get('page'))
+    projects = Project.objects.prefetch_related('tag').order_by('id')
+    page_obj = Paginator(projects, 5).get_page(request.GET.get('page'))
+    page_obj.object_list = list(page_obj.object_list)
+    for project in page_obj.object_list:
+        project.style = CATEGORY_STYLES.get(project.category, {})
+
+    category_names = Project.objects.order_by('category').values_list('category', flat=True).distinct()
     return render(request, 'index.html', {
         'page_obj': page_obj,
-        'categories': [{'name': name, **style} for name, style in CATEGORY_STYLES.items()],
+        'categories': [{'name': name, **CATEGORY_STYLES.get(name, {})} for name in category_names],
     })
 
 

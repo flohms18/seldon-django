@@ -63,18 +63,18 @@
       {% for project in page_obj %}
         <li class="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-line px-2 py-5.5">
           <div class="flex flex-[0_0_220px] items-center gap-3.5">
-            <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {{ project.dot }}"></span>
+            <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {{ project.style.dot }}"></span>
             <h3 class="text-lg font-medium">{{ project.title }}</h3>
           </div>
           <p class="min-w-0 flex-[1_1_320px] text-[15px] text-muted">{{ project.tagline }}</p>
           <div class="flex flex-[0_0_220px] flex-wrap gap-1.5">
-            {% for tag in project.tags %}
-              <span class="rounded-md border px-2 py-0.75 font-mono text-xs {{ project.chip }}">{{ tag }}</span>
+            {% for tag in project.tag.all %}
+              <span class="rounded-md border px-2 py-0.75 font-mono text-xs {{ project.style.chip }}">{{ tag.name }}</span>
             {% endfor %}
           </div>
           <div class="flex flex-none gap-4.5 text-sm">
-            <a href="{{ project.demo_url }}" class="text-link transition-colors hover:text-white">Demo ↗</a>
-            <a href="{{ project.github_url }}" class="text-link transition-colors hover:text-white">GitHub ↗</a>
+            {% if project.demo_link %}<a href="{{ project.demo_link }}" class="text-link transition-colors hover:text-white">Demo ↗</a>{% endif %}
+            {% if project.github_link %}<a href="{{ project.github_link }}" class="text-link transition-colors hover:text-white">GitHub ↗</a>{% endif %}
           </div>
         </li>
       {% endfor %}
