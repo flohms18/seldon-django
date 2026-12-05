@@ -54,15 +54,15 @@ msgid "Hi! My name is Florent —"
 msgstr "Bonjour ! Je m'appelle Florent —"
 
 #: templates/about.html:12
-msgid "A French developer passionate about AI &amp; cloud."
-msgstr "Un développeur français passionné d'IA &amp; de cloud."
+msgid "A French engineer passionate about AI &amp; cloud."
+msgstr "Un ingénieur français passionné d'IA &amp; de cloud."
 
 #: templates/about.html:15
 msgid ""
-"I am a French developer passionate about AI and cloud technologies, based "
+"I am a French engineer passionate about AI and cloud technologies, based "
 "near Paris."
 msgstr ""
-"Je suis un développeur français passionné par l'IA et les technologies "
+"Je suis un ingénieur français passionné par l'IA et les technologies "
 "cloud, basé près de Paris."
 
 #: templates/about.html:17
@@ -239,16 +239,16 @@ msgid "Substack logo"
 msgstr "Logo Substack"
 
 #: templates/index.html:141
-msgid "A developer who speaks business."
-msgstr "Un développeur qui comprend vos enjeux métier."
+msgid "An engineer who understands business."
+msgstr "Un ingénieur qui comprend vos enjeux métier."
 
 #: templates/index.html:143
 msgid ""
-"I'm a French AI &amp; cloud developer based near Paris. For over three "
-"years, I've worked alongside business teams in large organisations on data "
+"I'm a French AI Engineer based near Paris. For over three years, "
+"I've worked alongside business teams in large organisations on data "
 "governance and AI deployment."
 msgstr ""
-"Je suis un développeur IA &amp; cloud français basé près de Paris. Depuis "
+"Je suis AI Engineer, français et basé près de Paris. Depuis "
 "plus de trois ans, je travaille aux côtés des équipes métier de grandes "
 "organisations sur la gouvernance des données et le déploiement de l'IA."
 
