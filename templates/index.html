@@ -124,15 +124,15 @@
   </section>
 
   <!-- About -->
-  <section id="about" class="scroll-mt-20 pb-22 bg-paper text-night" aria-labelledby="about-title">
+  <section id="about" class="scroll-mt-20 pb-22" aria-labelledby="about-title">
     <h2 class="pb-5 font-mono text-[15px] font-medium text-muted">/about</h2>
 
     <div class="flex flex-wrap items-center justify-between gap-12 border-t border-line pt-12">
       <div class="flex max-w-170 flex-[1_1_520px] flex-col gap-7">
-        <h3 id="about-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">An AI engineer who understands business.</h3>
+        <h3 id="about-title" class="text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl">Three years inside large organisations, now building AI.</h3>
         <p class="text-[19px] leading-relaxed text-muted">
-            I'm a French AI Engineer based near Paris. For over three years, I've worked alongside business teams
-            in large organisations on data governance and AI deployment.
+            I'm a French AI Engineer based near Paris. I've worked alongside business teams
+            on data governance and AI deployment.
           <br><br>
             I bring that experience to companies that want AI to deliver real value.
         </p>
@@ -153,13 +153,14 @@
         <p class="text-[19px] leading-relaxed text-muted">
             A project idea, or just a question about one of my builds? I'm always happy to chat.
         </p>
-        <div class="flex flex-wrap justify-center gap-3 pt-1 text-[15px]">
+        <div class="flex flex-col items-center gap-3 pt-1 text-[15px]">
           <a href="https://www.linkedin.com/in/florent-trouillet/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-link transition-colors hover:border-muted hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">
             <svg class="size-4 text-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
             Connect on LinkedIn ↗
           </a>
+          <a href="{% url 'contact' %}" class="rounded-full bg-paper px-6 py-3 font-medium text-night transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ai">Contact me →</a>
         </div>
       </div>
     </div>
