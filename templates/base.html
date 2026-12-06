@@ -65,9 +65,6 @@
                         </svg>
                     </a>
                 </li>
-                <li class="pl-4 border-l border-white/10">
-                    {% include '_language_switcher.html' %}
-                </li>
             </ul>
 
             <!-- Mobile toggle -->
@@ -87,9 +84,6 @@
             </li>
             <li>
                 <a href="{% url 'contact' %}" class="block py-2 {% if url_name == 'contact' %}text-accent-light{% else %}text-paper/80 hover:text-paper{% endif %}">{% translate "Contact" %}</a>
-            </li>
-            <li class="pt-2 -ml-1.5">
-                {% include '_language_switcher.html' %}
             </li>
             <li class="flex items-center gap-2 pt-3 -ml-2">
                 <a href="https://substack.com/@flohms18" target="_blank" rel="noopener noreferrer" aria-label="Substack" class="p-2 text-substack transition-colors hover:text-paper">

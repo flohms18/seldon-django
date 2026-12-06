@@ -130,7 +130,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en'
 
-LANGUAGES = [('en','English'), ('fr','Français')]
+LANGUAGES = [('en','English')]
 
 TIME_ZONE = 'UTC'
 
