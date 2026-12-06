@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 from dotenv import load_dotenv
 import os
-from django.utils.translation import gettext_lazy as _
 
 load_dotenv()
 
