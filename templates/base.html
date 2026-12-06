@@ -1,18 +1,10 @@
-{% load static tailwind_tags i18n %}
-{% get_current_language as LANGUAGE_CODE %}
+{% load static tailwind_tags %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Seldon{% endblock %}</title>
-    {% if request.resolver_match %}
-        {% get_available_languages as languages %}
-        {% for code, name in languages %}
-            {% language code %}<link rel="alternate" hreflang="{{ code }}" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">{% endlanguage %}
-        {% endfor %}
-        {% language 'en' %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% url request.resolver_match.view_name %}">{% endlanguage %}
-    {% endif %}
     <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +14,7 @@
 <body class="min-h-screen flex flex-col {% block body_class %}bg-paper text-night{% endblock %} font-sans antialiased">
     {% with url_name=request.resolver_match.url_name %}
     <header class="sticky top-0 z-50 bg-night border-b border-white/10">
-        <nav class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between" aria-label="{% translate 'Main navigation' %}">
+        <nav class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
             <a href="{% url 'index' %}" class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light">
                 <img src="{% static 'img/seldon-header-dark-bg.svg' %}" alt="Seldon" width="161" height="36" class="h-8 w-auto">
             </a>
@@ -33,7 +25,7 @@
                     <a href="{% url 'about' %}"
                        class="relative py-2 transition-colors hover:text-paper {% if url_name == 'about' %}text-paper{% else %}text-paper/60{% endif %}"
                        {% if url_name == 'about' %}aria-current="page"{% endif %}>
-                        {% translate "About" %}
+                        About
                         {% if url_name == 'about' %}<span class="absolute -bottom-0.5 left-0 right-[0.2em] h-0.5 bg-accent-light"></span>{% endif %}
                     </a>
                 </li>
@@ -42,7 +34,7 @@
                        class="inline-flex items-center gap-2 rounded-md border px-4 py-2 transition-colors {% if url_name == 'contact' %}border-accent-light bg-accent-light/15 text-paper{% else %}border-accent-light/50 text-paper hover:bg-accent-light/15 hover:border-accent-light{% endif %}"
                        {% if url_name == 'contact' %}aria-current="page"{% endif %}>
                         <span class="size-1.5 rounded-full bg-accent-light"></span>
-                        {% translate "Contact" %}
+                        Contact
                     </a>
                 </li>
                 <li class="flex items-center gap-1 pl-4 border-l border-white/10">
@@ -70,7 +62,7 @@
             <!-- Mobile toggle -->
             <button type="button" id="nav-toggle"
                     class="sm:hidden -mr-2 p-2 text-paper/80 hover:text-paper"
-                    aria-controls="nav-mobile" aria-expanded="false" aria-label="{% translate 'Open the menu' %}">
+                    aria-controls="nav-mobile" aria-expanded="false" aria-label="Open the menu">
                 <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <path d="M4 7h16M4 12h16M4 17h16"/>
                 </svg>
@@ -80,10 +72,10 @@
         <!-- Mobile menu -->
         <ul id="nav-mobile" hidden class="sm:hidden border-t border-white/10 px-6 py-4 space-y-1 font-mono text-xs uppercase tracking-[0.2em]">
             <li>
-                <a href="{% url 'about' %}" class="block py-2 {% if url_name == 'about' %}text-accent-light{% else %}text-paper/80 hover:text-paper{% endif %}">{% translate "About" %}</a>
+                <a href="{% url 'about' %}" class="block py-2 {% if url_name == 'about' %}text-accent-light{% else %}text-paper/80 hover:text-paper{% endif %}">About</a>
             </li>
             <li>
-                <a href="{% url 'contact' %}" class="block py-2 {% if url_name == 'contact' %}text-accent-light{% else %}text-paper/80 hover:text-paper{% endif %}">{% translate "Contact" %}</a>
+                <a href="{% url 'contact' %}" class="block py-2 {% if url_name == 'contact' %}text-accent-light{% else %}text-paper/80 hover:text-paper{% endif %}">Contact</a>
             </li>
             <li class="flex items-center gap-2 pt-3 -ml-2">
                 <a href="https://substack.com/@flohms18" target="_blank" rel="noopener noreferrer" aria-label="Substack" class="p-2 text-substack transition-colors hover:text-paper">
@@ -121,18 +113,18 @@
             </div>
 
             <!-- Navigation -->
-            <nav aria-label="{% translate 'Footer navigation' %}">
-                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">{% translate "Navigation" %}</h2>
+            <nav aria-label="Footer navigation">
+                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Navigation</h2>
                 <ul class="space-y-2 text-sm">
-                    <li><a href="{% url 'index' %}" class="transition-colors hover:text-paper">{% translate "Home" %}</a></li>
-                    <li><a href="{% url 'about' %}" class="transition-colors hover:text-paper">{% translate "About" %}</a></li>
-                    <li><a href="{% url 'contact' %}" class="transition-colors hover:text-paper">{% translate "Contact" %}</a></li>
+                    <li><a href="{% url 'index' %}" class="transition-colors hover:text-paper">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="transition-colors hover:text-paper">About</a></li>
+                    <li><a href="{% url 'contact' %}" class="transition-colors hover:text-paper">Contact</a></li>
                 </ul>
             </nav>
 
             <!-- Social -->
             <div>
-                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">{% translate "Follow" %}</h2>
+                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Follow</h2>
                 <ul class="space-y-2 text-sm">
                     <li>
                         <a href="https://substack.com/@flohms18" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 transition-colors hover:text-paper">
@@ -165,7 +157,7 @@
         <div class="border-t border-white/10">
             <div class="mx-auto max-w-6xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40">
                 <p>&copy; {% now "Y" %} Seldon</p>
-                <a href="#" class="transition-colors hover:text-paper">{% translate "Back to top ↑" %}</a>
+                <a href="#" class="transition-colors hover:text-paper">Back to top ↑</a>
             </div>
         </div>
     </footer>
@@ -177,7 +169,7 @@
             btn.addEventListener('click', () => {
                 const open = btn.getAttribute('aria-expanded') === 'true';
                 btn.setAttribute('aria-expanded', String(!open));
-                btn.setAttribute('aria-label', open ? '{% translate "Open the menu" as open_label %}{{ open_label|escapejs }}' : '{% translate "Close the menu" as close_label %}{{ close_label|escapejs }}');
+                btn.setAttribute('aria-label', open ? 'Open the menu' : 'Close the menu');
                 menu.hidden = open;
             });
         })();
