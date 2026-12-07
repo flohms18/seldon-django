@@ -16,7 +16,11 @@
     <header class="sticky top-0 z-50 bg-night border-b border-white/10">
         <nav class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
             <a href="{% url 'index' %}" class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light">
-                <img src="{% static 'img/seldon-header-dark-bg.svg' %}" alt="Seldon" width="161" height="36" class="h-8 w-auto">
+                {% comment %}<img src="{% static 'img/seldon-header-dark-bg.svg' %}" alt="Seldon" width="161" height="36" class="h-8 w-auto">{% endcomment %}
+                <span class="flex items-center gap-3 h-8">
+                    <svg viewBox="0 0 36 36" class="h-8 w-8" aria-hidden="true"><g transform="scale(0.45)"><polyline points="60,14 34,11 18,24 30,39 50,42 62,56 46,69 20,66" fill="none" stroke="#F6F6F3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="14" r="8" fill="#818CF8"/></g></svg>
+                    <span class="font-title text-xl font-medium uppercase tracking-[0.3em] text-paper">Seldon</span>
+                </span>
             </a>
 
             <!-- Desktop -->
@@ -114,7 +118,7 @@
 
             <!-- Navigation -->
             <nav aria-label="Footer navigation">
-                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Navigation</h2>
+                <h2 class="font-title text-xs uppercase tracking-[0.2em] text-paper mb-4">Navigation</h2>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{% url 'index' %}" class="transition-colors hover:text-paper">Home</a></li>
                     <li><a href="{% url 'about' %}" class="transition-colors hover:text-paper">About</a></li>
@@ -124,7 +128,7 @@
 
             <!-- Social -->
             <div>
-                <h2 class="font-mono text-xs uppercase tracking-[0.2em] text-paper mb-4">Follow</h2>
+                <h2 class="font-title text-xs uppercase tracking-[0.2em] text-paper mb-4">Follow</h2>
                 <ul class="space-y-2 text-sm">
                     <li>
                         <a href="https://substack.com/@flohms18" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 transition-colors hover:text-paper">

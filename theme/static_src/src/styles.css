@@ -9,6 +9,13 @@
   */
 @source "../../../**/*.{html,py,js}";
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../fonts/JetBrainsMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* Seldon brand tokens */
 @theme {
   --color-night: #12142A;
@@ -30,4 +37,5 @@
 
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-title: "JetBrains Mono", ui-monospace, monospace;
 }
